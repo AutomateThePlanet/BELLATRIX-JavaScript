@@ -3,15 +3,47 @@
 
 name: Example Tests CI
 
+# Default run (push, pull request): the @bellatrix/core unit tests. They need no browser and no network.
+# The example suite (example/tests) runs against the live site https://demos.bellatrix.solutions/, so it is
+# not part of the default run: a slow or changed live site fails it without any change in this repository.
+# Run it on demand: Actions > Example Tests CI > Run workflow, with "Run the live-site example tests" checked.
+
 on:
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
+    inputs:
+      live-site-tests:
+        description: 'Run the live-site example tests (https://demos.bellatrix.solutions/)'
+        type: boolean
+        default: false
 
 jobs:
+  unit-tests:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout the repository
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js version 20.9.0 (minumum supported)
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20.9.0
+        cache: 'npm'
+
+    - name: Install Node.js dependencies
+      run: npm ci
+
+    - name: Run the @bellatrix/core unit tests
+      run: npm test
+      working-directory: ./@bellatrix/core
+
   test:
+    if: github.event_name == 'workflow_dispatch' && inputs.live-site-tests
 
     runs-on: ubuntu-latest
 
