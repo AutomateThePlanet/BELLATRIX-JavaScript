@@ -9,7 +9,8 @@ export class TimeInput extends WebComponent<HTMLInputElement> {
     }
 
     async setTime(hours: number, minutes: number, seconds: number = 0): Promise<void> {
-        await setNativeValue(this, `${hours}:${minutes}:${seconds}`);
+        // A time input accepts only zero-padded HH:mm:ss (9:5:0 is rejected).
+        await setNativeValue(this, `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`);
     }
 
     async getMax(): Promise<string> {
