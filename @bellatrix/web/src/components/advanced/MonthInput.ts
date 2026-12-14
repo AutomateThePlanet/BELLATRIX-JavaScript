@@ -1,5 +1,6 @@
 import { BellatrixWebComponent } from '@bellatrix/web/components/decorators';
 import { WebComponent } from '@bellatrix/web/components';
+import { setNativeValue } from '@bellatrix/web/components/utilities';
 
 const defaultSetMonth = Symbol('defaultSetMonth');
 
@@ -62,6 +63,6 @@ export class MonthInput extends WebComponent<HTMLInputElement> {
             valueToBeSet = `${year}-${month}`;
         }
 
-        await this.evaluate(el => el.value = valueToBeSet);
+        await setNativeValue(this, valueToBeSet);
     }
 }

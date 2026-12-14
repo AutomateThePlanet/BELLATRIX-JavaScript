@@ -1,5 +1,6 @@
 import { BellatrixWebComponent } from '@bellatrix/web/components/decorators';
 import { WebComponent } from '@bellatrix/web/components';
+import { setNativeValue } from '@bellatrix/web/components/utilities';
 
 @BellatrixWebComponent
 export class RangeInput extends WebComponent<HTMLInputElement> {
@@ -8,7 +9,7 @@ export class RangeInput extends WebComponent<HTMLInputElement> {
     }
 
     async setValue(value: number): Promise<void> {
-        await this.evaluate(el => el.value = String(value));
+        await setNativeValue(this, String(value));
     }
 
     async isAutoComplete(): Promise<boolean> {

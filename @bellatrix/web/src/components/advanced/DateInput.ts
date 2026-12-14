@@ -1,5 +1,6 @@
 import { BellatrixWebComponent } from '@bellatrix/web/components/decorators';
 import { WebComponent } from '@bellatrix/web/components';
+import { setNativeValue } from '@bellatrix/web/components/utilities';
 
 @BellatrixWebComponent
 export class DateInput extends WebComponent<HTMLInputElement> {
@@ -8,7 +9,7 @@ export class DateInput extends WebComponent<HTMLInputElement> {
     }
 
     async setDate(date: Date): Promise<void> {
-        await this.evaluate(el => el.value = date.toDateString());
+        await setNativeValue(this, date.toDateString());
     }
 
     async getMax(): Promise<Date | null> {

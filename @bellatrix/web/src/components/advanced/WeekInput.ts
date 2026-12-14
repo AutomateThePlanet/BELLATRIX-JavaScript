@@ -1,5 +1,6 @@
 import { BellatrixWebComponent } from '@bellatrix/web/components/decorators';
 import { WebComponent } from '@bellatrix/web/components';
+import { setNativeValue } from '@bellatrix/web/components/utilities';
 
 const defaultSetWeek = Symbol('defaultSetWeek');
 
@@ -55,6 +56,6 @@ export class WeekInput extends WebComponent<HTMLInputElement> {
 
         const valueToBeSet = `${year}-W${weekNumber.toString().padStart(2, '0')}`;
 
-        await this.evaluate(el => el.value = valueToBeSet);
+        await setNativeValue(this, valueToBeSet);
     }
 }
