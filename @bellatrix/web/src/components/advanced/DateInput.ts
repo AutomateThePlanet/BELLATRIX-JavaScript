@@ -1,5 +1,6 @@
 import { BellatrixWebComponent } from '@bellatrix/web/components/decorators';
 import { WebComponent } from '@bellatrix/web/components';
+import { setNativeValue } from '@bellatrix/web/components/utilities';
 
 @BellatrixWebComponent
 export class DateInput extends WebComponent<HTMLInputElement> {
@@ -8,7 +9,8 @@ export class DateInput extends WebComponent<HTMLInputElement> {
     }
 
     async setDate(date: Date): Promise<void> {
-        await this.evaluate(el => el.value = date.toDateString());
+        // A date input accepts only yyyy-MM-dd.
+        await setNativeValue(this, `${String(date.getFullYear()).padStart(4, '0')}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`);
     }
 
     async getMax(): Promise<Date | null> {
