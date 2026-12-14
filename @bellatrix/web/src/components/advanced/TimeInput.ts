@@ -1,5 +1,6 @@
 import { BellatrixWebComponent } from '@bellatrix/web/components/decorators';
 import { WebComponent } from '@bellatrix/web/components';
+import { setNativeValue } from '@bellatrix/web/components/utilities';
 
 @BellatrixWebComponent
 export class TimeInput extends WebComponent<HTMLInputElement> {
@@ -8,7 +9,7 @@ export class TimeInput extends WebComponent<HTMLInputElement> {
     }
 
     async setTime(hours: number, minutes: number, seconds: number = 0): Promise<void> {
-        await this.evaluate(el => el.value = `${hours}:${minutes}:${seconds}`);
+        await setNativeValue(this, `${hours}:${minutes}:${seconds}`);
     }
 
     async getMax(): Promise<string> {
